@@ -22,7 +22,7 @@ structure so the repo knows where things are.
 | Aviation & Flight Sim (root) | https://jerryagenyi.raindrop.page/aviation-and-flight-sim-40183944 | 58 bookmarks |
 | Airports | https://jerryagenyi.raindrop.page/airports-58896762 | |
 | X-Plane | https://jerryagenyi.raindrop.page/x-plane-58891828 | |
-| MSFS 2020 | https://jerryogenyi.raindrop.page/msfs-2020-55366098 | |
+| MSFS 2020 | https://jerryagenyi.raindrop.page/msfs-2020-55366098 | |
 | Pilot Ground School | https://jerryagenyi.raindrop.page/pilot-ground-school-50715706 | |
 | VR Motion Sims & PC Builds | https://jerryagenyi.raindrop.page/vr-motion-sims-and-pc-builds-50309727 | 10 bookmarks |
 | VATSIM | https://jerryagenyi.raindrop.page/vatsim-50040227 | |
