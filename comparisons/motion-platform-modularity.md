@@ -4,119 +4,142 @@ type: comparison
 title: "Motion platform modularity: Yaw U vs Qubic vs DOF Reality vs DIY"
 created: 2026-12-08
 captured_at: 2026-12-08
-status: v1
+status: v2
 bot: ForgeBot
-version: v1
+version: v2
 sources:
   - sources/products/2026-12-08-yaw3-shallxr-yaw-u.md
   - sources/videos/2026-12-08-dcs-full-motion-flight-sim-rig.md
+  - sources/diy/2026-12-08-diy-motion-platforms.md
+  - https://dofreality.com/product/flight/motion-flight-sim-3-axis-hero-h3/
   - https://dofreality.com/upgrade/
   - https://qubicsystem.com/product/qs-210/
-  - https://github.com/MichaelRechtin/MotionSim
-  - https://departedreality.com/
-  - https://flightsimulation.romandesign.ca/product/motion-simulator-diy-file-package/
 ---
 
 # Motion platform modularity
 
 Decision note: which motion platform route to take, and what "modular" should mean when
-judging one.
+judging one. Prices checked 8 Dec 2026.
+
+## The constraint that decides this
+
+Not money, and not degrees of freedom. **Tenancy.**
+
+Right now: a shared flat, a PhD in progress, no permanent home. Anything bought has to
+survive a move, and anything built has to come apart without a skip. That single fact
+reorders every option below, and it is the reason the cheapest and least glamorous routes
+move up rather than down.
+
+Three tests follow from it:
+
+1. **Can it be dismantled into car-sized pieces?** Not "can it be wheeled to another
+   room", but "can two people carry it downstairs".
+2. **How loud is it?** Shared walls, and a wooden hexapod frame resonates. Stepper and
+   servo drives are not quiet.
+3. **How much floor does it own outright?** A platform that needs clearance on all sides
+   is a room, not a rig.
 
 ## The three ways to buy motion
 
-**1. Actuators onto a frame you own.** You buy linear actuators that bolt to the corners
-of an aluminium extrusion rig and lift it. Qubic System is the clearest example: the
-QS-210 sells in 2, 2.5, 3, 5 and 6 DoF configurations, and you can climb the ladder later
-because the original hardware stays in the chain. You also keep the frame, so it works
-for driving, for flight, and for whatever you build next.
+**1. Actuators onto a frame you own.** Linear actuators bolt to the corners of an
+aluminium extrusion rig and lift it. Qubic System is the clearest example: the QS-210
+sells in 2, 2.5, 3 and 5 DoF configurations, and you climb the ladder later because the
+original hardware stays in the chain. You keep the frame, so it works for driving, for
+flight, and for whatever you build next.
 
 **2. A complete platform.** You buy a machine: frame, motors, controller, software
-licence. DOF Reality's HERO line is the best of this type, because it publishes upgrade
-kits (H3 to H4 $1,675, H3 to H6 $3,750, H4 to H6 $2,875) so you are not locked at the
-DoF you first bought. Yaw U is the same type of product without the published upgrade
-path.
+licence. DOF Reality's HERO line is the best of this type because it publishes upgrade
+kits (H3 to H4 $1,675, H3 to H6 $3,750, H4 to H6 $2,875). Yaw U is the same type of
+product without the published upgrade path.
 
-**3. DIY.** Departed Reality (6 DoF), MichaelRechtin's MotionSim (open source, CAD and
-bill of materials, Teensy 4.0 plus Raspberry Pi), Roman Design's 2 DoF file package.
-Cheapest and most open, and you own every part, at the cost of your time.
+**3. DIY.** Roman Design's 2 DoF (free plans, under $500 build) and 6 DoF (CAD $279
+plans, under $1,000 target build), MichaelRechtin's MotionSim (open source 2 DoF chair),
+Departed Reality (hexapod parts, about $4,500 all in). Full detail in
+[sources/diy/2026-12-08-diy-motion-platforms.md](../sources/diy/2026-12-08-diy-motion-platforms.md).
 
-## What each buys
+## Price correction from v1
 
-| | Yaw U | DOF Reality H3 | Qubic QS-210 | DIY |
-|---|---|---|---|---|
-| Motion type | 360 degree platform | Full platform | Actuators for your rig | Depends |
-| DoF | 3, fixed | 3, upgradeable to 6 | 2 to 6, upgradeable | 2 to 6 by design |
-| Yaw | Unlimited 360 degrees at 360 deg/s | Rear traction yaw, 20 degrees range | Surge and yaw from 5 DoF (QS-CH2) | Buildable |
-| Pitch range | 70 degrees | 20 degrees | 60mm stroke | Varies |
-| Price from | $3,990 (Yaw3) / $5,600 (Yaw U) | $2,699 | £3,750 (2 DoF) | Parts cost |
-| Frame | Included, not reusable | Included, not reusable | You own it, reuse it | You own it |
-| Later upgrade | None published | Yes, to 6 DoF | Yes, actuator by actuator | Yes |
-| Vendor | Yaw VR closed, sold by ShallxR | DOF Reality, Poland | Qubic, EU | Open source |
-| Software | GameLink licence | SimRacingStudio licence | SimTools / SRCS | Yours or open |
+The v1 of this note said "DOF Reality (Poland, $2,699 for 3 DoF)". That was wrong and the
+confusion is worth recording so it does not recur: **$2,699 is the H2, which is 2 DoF.**
+The actual figures at the manufacturer, checked 8 Dec 2026:
 
-## The finding that decides it
+| Model | DoF | Price | Upgradeable |
+|---|---|---|---|
+| H2 | 2 (pitch, roll) | $2,699 | to H3, H6 |
+| H3 racing | 3 (pitch, roll, yaw/rear traction) | $2,999 | to H6 |
+| H3 flight | 3, with smoother gearboxes | $3,299 | to H6 |
+| H4 | 4 (adds heave) | $4,399 | to H6 |
+| H6 | 6 | $7,599 | terminal |
+
+So the honest answer to "can I get motion for under $3,000": **yes, but 2 DoF, and only
+just.** The H2 at $2,699 is real motion, pitch and roll, whole cockpit moving. The catch
+is that nothing else is included: seat, flight controls, VR and PC are all extra, and
+shipping is roughly $795 from Warsaw. A working 2 DoF setup lands nearer $4,000 to
+$4,500 once a seat and shipping are added. And DOF Reality's own upgrade pricing means
+reaching 3 DoF later costs an H3 or the H6 kit, not a small delta.
+
+## What each buys, with the tenancy lens
+
+| | Yaw U | DOF Reality H3 flight | Qubic QS-210 3 DoF | Roman Design DIY 2 DoF | MichaelRechtin MotionSim |
+|---|---|---|---|---|---|
+| Type | 360 degree platform | Full platform | Actuators on your frame | DIY 2 DoF cockpit | DIY 2 DoF chair |
+| DoF | 3, fixed | 3, to 6 | 3, to 5 | 2 | 2 |
+| Price | $5,600 (about £4,310) | $3,299 plus about $795 shipping | from £6,250 UK | free plans, under $500 build | free plans, parts cost |
+| Weight | about 90 kg platform | about 79 kg in 2 boxes | actuators, plus your frame | light timber | light timber |
+| Floor | 1.5 x 1.5 m, 2.0 m clearance | 3 x 5 ft | frame footprint | compact | compact |
+| Dismantles for a move | No. One machine | Partly, 2 boxes from new | Yes. Extrusion comes apart | Yes, it is timber you built | Yes, base and chair separate |
+| Noise | Motorised platform | Motorised platform | Actuators and frame | Steppers, wooden frame | Steppers, wooden frame |
+| Vendor risk | Yaw VR closed, licensee in China | DOF Reality, Poland, 1 year warranty | Qubic, EU | none, you built it | none, you built it |
+
+## The finding that still holds
 
 **Unlimited 360 degree yaw and modularity are mutually exclusive at consumer prices.**
 
-Yaw U rotates you continuously, without stop, which is the one thing the actuator
-approach genuinely cannot do in a home rig. That is not a marketing claim, it is a
-consequence of the architecture: rotation needs a rotating platform, and a rotating
-platform is a machine, and a machine cannot bolt onto a frame you already own.
+Yaw U rotates you continuously, which the actuator approach cannot do in a home rig at
+all. That is architectural, not marketing: rotation needs a rotating platform, a platform
+is a machine, and a machine cannot bolt onto a frame you already own. Yaw U is also the
+one option that fails all three tenancy tests at once: 90 kg, one piece, and a 2.0 metre
+clearance circle.
 
-So the real question is not "which is better". It is:
+## Where I would actually start, given a shared flat
 
-- **Do you need continuous yaw?** That is the sustained flat-spin, the orbit, the
-  unlimited heading change in DCS. If yes, the actuator route will not get you there and
-  Yaw U is the only consumer option. If no, you have real choices.
-- **Do you want one machine that does flight and driving forever?** Then a full platform
-  with a published upgrade path (DOF Reality) beats both: it is cheaper than Yaw U, it
-  upgrades to 6 DoF, and the manufacturer is not in the middle of a restructure.
-- **Do you want to own the rig and grow it over years?** Then Qubic on a frame you own.
-  It costs more to reach 5 DoF than Yaw U costs today, but every step is reversible and
-  the frame is still useful if you sell the actuators.
+**Build the Roman Design 2 DoF.** Not because it is the best motion experience, but
+because it is the only option where the downside is small: under $500 of materials, a
+timber frame you can take apart in an afternoon, plans you can read before committing
+anything, and every skill you learn transfers directly to the 6 DoF plans later. It also
+answers the real question cheaply, which is whether motion in VR is worth this much
+trouble to you.
 
-## The risk line that is not about motion
+Then, once the tenancy is permanent:
 
-Yaw VR, the company that designed the machine, is temporarily closed and looking for
-investors. Sales and support run through a licensee in China. This is a £4,300
-commitment where the design owner does not currently have a business. It does not make
-the product bad, and unlimited yaw is still genuinely unique, but it is a different
-kind of risk from buying a Polish manufacturer with a published upgrade catalogue.
+- If you want to grow a rig over years and keep it dual purpose, **Qubic actuators on an
+  aluminium frame** (P1X Pro, £666 to £928) is the most modular commercial route. Start
+  at 2 DoF (£3,750), add the pivot beam for 2.5, add the second pair for 3 (£6,250), then
+  QS-CH2 for 5.
+- If you want one machine that does flight and driving and upgrades to 6 DoF without a
+  build, **DOF Reality H3 flight at $3,299**, then the H6 kit at $3,750 when you want it.
+- If you want the yaw, **and only then**, Yaw U at $5,600. Buy it knowing the design owner
+  is closed and seeking investors, that the support path runs through a Chinese licensee,
+  and that it will not come apart for a move.
 
-## Where I would start
+**Rule out for now:** the Roman Design 6 DoF and the Departed Reality hexapod. Both are
+months of work and both are large, loud and awkward in a shared flat. They are the right
+answer in a house, not in a rented room during a PhD.
 
-Not with a decision. With the cheapest reversible step that teaches you what you actually
-feel.
-
-The DCS build video is the reference point for what "done well" looks like: Sim-Lab P1X
-Pro frame (£666 to £928), Qubic QS-210 3 DoF (from £6,250), the BT-1 belt tensioner
-(about £1,300), WinWing flight controls (about £1,200 to £1,700), plus display and PC.
-That is roughly £8,500 to £9,000 before the peripherals, and it lands in 3 DoF with a
-frame you own and a 5 DoF path open.
-
-If the honest answer after watching that is "I want the yaw, not the frame", then
-Yaw U at $5,600 is a different and defensible purchase. If it is "I want a rig I can
-grow", the Qubic route on a P1X Pro is the one that fits, and the 3 DoF version is the
-sensible first step because it is the same actuators you would keep at 5 DoF.
-
-The one option that should be ruled out on effort alone: starting DIY. The 6 DoF DIY
-routes in the Raindrop collection (Departed Reality, MotionSim) are real projects with
-real time in them, not weekend builds.
-
-## Open questions to settle before buying
+## Open questions to settle before buying anything
 
 1. Is sustained yaw actually needed for the flying you intend, or is it the idea of it?
    This is the only question that makes Yaw U the right answer.
-2. Do you want to use the same rig for driving as well as flight? If yes, a platform
-   with a fixed seat (Yaw U) is the wrong shape and a frame-based rig is right.
-3. What is the realistic session length? VR on a platform with limited range and no
-   head-restraint support gets uncomfortable fast, and that argues for a better-built
-   platform than a cheap one regardless of DoF.
-4. Space and ceiling. Yaw U needs 2.0 m diameter clearance and 2.4 m ceiling height
-   for full extension. A rig-based build needs a desk-sized footprint.
+2. Will you fly fixed wing, rotary, or both, and do you want the same rig for driving?
+   A fixed-seat platform and a frame-based rig suit different answers.
+3. What is the realistic session length? Motion plus VR gets uncomfortable fast, and that
+   argues for a better built platform, not a cheaper one.
+4. What is the next address? If a permanent home is more than a year away, delaying a
+   major purchase is not a compromise, it is the correct answer.
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
 | v1 | 2026-12-08 | Initial comparison and recommendation |
+| v2 | 2026-12-08 | Corrected the DOF Reality pricing (H2 is $2,699, H3 flight is $3,299). Added the tenancy constraint, the tenancy comparison table, and the DIY starting recommendation |

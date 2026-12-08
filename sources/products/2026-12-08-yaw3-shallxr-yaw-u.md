@@ -7,7 +7,7 @@ captured_at: 2026-12-08
 status: captured
 bot: ForgeBot
 created: 2026-12-08
-version: v1
+version: v2
 sources:
   - https://shallxr.com/pages/yaw-u-motion-simulator
   - https://shallxr.com/products/yaw-u
@@ -126,7 +126,8 @@ Prices are USD, converted at 0.76957 GBP per USD for comparison.
 |---|---|---|---|---|
 | Yaw U Standard | 360 degree platform | 3 (yaw, pitch, roll) | $5,600 / about £4,310 | Closed. No upgrade path |
 | Yaw3 (old Yaw VR shop) | 360 degree platform | 3 | $3,990 / about £3,071 | Closed. Same design, older price |
-| DOF Reality HERO H3 | Full platform, rig included | 3 (pitch, roll, yaw) | $2,699 to $3,299 / about £2,077 to £2,539 | Open. H3 to H6 kit $3,750, H3 to H4 $1,675 |
+| DOF Reality HERO H3 flight | Full platform, rig included | 3 (pitch, roll, yaw) | $3,299 / about £2,539 (racing H3 $2,999) | Open. H3 to H6 kit $3,750, H3 to H4 $1,675 |
+| DOF Reality HERO H2 | Full platform, rig included | 2 (pitch, roll) | $2,699 / about £2,077 | Open. H2 to H3 and H2 to H6 kits |
 | DOF Reality HERO H6 | Full platform | 6 | $7,599 / about £5,848 | Terminal |
 | Qubic QS-210 2 DoF | Actuators for your own frame | 2 | from £3,750 UK, VAT included | Open. 2 to 2.5 to 3 to 5 DoF |
 | Qubic QS-210 3 DoF | Actuators for your own frame | 3 | from £6,250 UK, VAT included | Open |
@@ -145,3 +146,4 @@ least December 2024.
 | Version | Date | Change |
 |---|---|---|
 | v1 | 2026-12-08 | Initial capture: vendor claims, company status, prices, modularity analysis |
+| v2 | 2026-12-08 | Corrected the DOF Reality comparison rows: H3 flight is $3,299 and H2 is $2,699, split into their own rows |
